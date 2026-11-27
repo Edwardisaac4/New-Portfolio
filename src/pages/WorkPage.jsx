@@ -2,23 +2,15 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import Footer from "../sections/Footer";
-import { projects } from "../constants";
+import { projects, projectFilters } from "../constants";
 import LazyVideo from "../components/LazyVideo.jsx";
 
 const WorkPage = () => {
     const [selectedFilter, setSelectedFilter] = useState("All");
 
-    const filters = ["All", "React", "Three.js", "Vanilla JS", "AI"];
-
     const filteredProjects = selectedFilter === "All"
         ? projects
-        : projects.filter((p) => {
-            if (selectedFilter === "React") return p.tech.includes("React");
-            if (selectedFilter === "Three.js") return p.tech.includes("Three.js") || p.tech.includes("React Three Fiber");
-            if (selectedFilter === "Vanilla JS") return p.tech.includes("Vanilla JS") || p.tech.includes("JavaScript");
-            if (selectedFilter === "AI") return p.desc.toLowerCase().includes("ai") || p.title.toLowerCase().includes("resume");
-            return true;
-        });
+        : projects.filter((p) => p.tags.includes(selectedFilter));
 
     return (
         <div className="bg-black text-white min-h-screen flex flex-col overflow-hidden">
@@ -50,9 +42,11 @@ const WorkPage = () => {
 
                 {/* Filter Tabs */}
                 <div className="flex flex-wrap items-center justify-center gap-2.5 mb-14">
-                    {filters.map((filter) => (
+                    {projectFilters.map((filter) => (
                         <button
                             key={filter}
+                            type="button"
+                            aria-pressed={selectedFilter === filter}
                             onClick={() => setSelectedFilter(filter)}
                             className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
                                 selectedFilter === filter

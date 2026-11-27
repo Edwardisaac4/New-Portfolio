@@ -19,6 +19,7 @@ const WorkPage = lazy(() => import('./pages/WorkPage.jsx'))
 const ExperiencePage = lazy(() => import('./pages/ExperiencePage.jsx'))
 const SkillsPage = lazy(() => import('./pages/SkillsPage.jsx'))
 const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
 // Automatically scroll to top on route change
 const ScrollToTop = () => {
@@ -89,6 +90,7 @@ const App = () => {
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/skills" element={<SkillsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
     </>

@@ -1,25 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { socialImgs, menuLinks } from "../constants";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Menu entries mix in-page anchors (#about) with real routes (/contact),
- * so route links go through React Router while anchors stay plain.
- */
-const MenuLink = ({ href, children }) =>
-  href.startsWith("/") ? (
-    <Link to={href} className="group flex text-lg text-white transition-colors hover:text-blue-400">
-      {children}
-    </Link>
-  ) : (
-    <a href={href} className="group flex text-lg text-white transition-colors hover:text-blue-400">
-      {children}
-    </a>
-  );
+// Always Lagos time, whatever the visitor's own time zone, e.g. "03:45 PM GMT+1"
+const lagosTime = new Intl.DateTimeFormat("en-US", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Africa/Lagos",
+  timeZoneName: "short",
+});
 
 /**
  * The main site Footer.
@@ -29,22 +22,12 @@ const Footer = () => {
   const footerRef = useRef(null);
   const footerContentRef = useRef(null);
   const backToTopRef = useRef(null);
-  const [time, setTime] = useState("");
+  const { pathname } = useLocation();
+  const [time, setTime] = useState(() => lagosTime.format(new Date()));
 
-  // Handle Local Time
+  // Keep the clock current
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime(
-        now.toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZoneName: "short",
-        })
-      );
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 60000);
+    const interval = setInterval(() => setTime(lagosTime.format(new Date())), 60000);
     return () => clearInterval(interval);
   }, []);
 
@@ -124,7 +107,7 @@ const Footer = () => {
               <span>Available for freelance work</span>
             </div>
             <p className="text-sm text-white-500/70 mt-2">
-              Local Time: {time}
+              Local time in Lagos: {time}
             </p>
           </div>
 
@@ -159,18 +142,24 @@ const Footer = () => {
             <div className="flex flex-col gap-4">
               <h4 className="text-sm uppercase tracking-[0.2em] text-white-500">Menu</h4>
               <ul className="flex flex-col gap-2">
-                {menuLinks.map((item) => (
-                  <li key={item.label}>
-                    <MenuLink href={item.href}>
+                {menuLinks.map(({ name, link }) => (
+                  <li key={name}>
+                    <Link
+                      to={link}
+                      aria-current={pathname === link ? "page" : undefined}
+                      // A link to the page you're already on would do nothing, so go back to its top
+                      onClick={() => pathname === link && scrollToTop()}
+                      className="group flex text-lg text-white transition-colors hover:text-blue-400"
+                    >
                       <span className="relative overflow-hidden block h-[28px]">
                         <span className="block transition-transform duration-300 group-hover:-translate-y-full">
-                          {item.label}
+                          {name}
                         </span>
                         <span className="absolute left-0 top-0 block translate-y-full transition-transform duration-300 group-hover:translate-y-0 text-blue-400">
-                          {item.label}
+                          {name}
                         </span>
                       </span>
-                    </MenuLink>
+                    </Link>
                   </li>
                 ))}
               </ul>

@@ -253,6 +253,8 @@ const socialImgs = [
  * `link` can be a GitHub repo or a live site; the button label adapts to it.
  * Image media can add a `srcSet` of smaller copies so phones and 1x screens
  * don't download the full-size screenshot.
+ * `tags` drive the filters on the Work page; each one should be listed in
+ * `projectFilters` below or it won't get a filter button.
  */
 const projects = [
   {
@@ -261,6 +263,7 @@ const projects = [
     desc: "The live website for EAN Aviation, Nigeria's first fully integrated FBO at Murtala Muhammed International Airport, Lagos. It showcases private jet and helicopter charter, aircraft maintenance, the VIP terminal and 24/7 ground handling, with service, pricing and insights pages and a charter inquiry flow.",
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel', 'TypeScript', 'Supabase'],
     media: { type: 'image', src: '/images/ean-aero.webp', srcSet: '/images/ean-aero-800.webp 800w, /images/ean-aero.webp 1440w' },
+    tags: ['React'],
     link: 'https://ean.aero'
   },
   {
@@ -269,6 +272,7 @@ const projects = [
     desc: "The official website for the Nigerian Business Aviation Conference, West Africa's premier business aviation event. It covers the conference programme, market landscape, steering committee and sponsors, with a photo gallery and delegate registration.",
     tech: ['Next.js', 'React', 'Tailwind CSS', 'Vercel', 'TypeScript', 'Supabase'],
     media: { type: 'image', src: '/images/nbac.webp', srcSet: '/images/nbac-800.webp 800w, /images/nbac.webp 1440w' },
+    tags: ['React'],
     link: 'https://www.nbac.com.ng'
   },
   {
@@ -277,6 +281,7 @@ const projects = [
     desc: 'A responsive website that allows users to browse and search for movies and anime. It features a modern UI with a dark theme and smooth animations. The website is built with Vanilla JS, HTML, CSS and uses the IMDB API to fetch movie and anime data.',
     tech: ['HTML', 'CSS', 'Vanilla JS', 'IMDB API'],
     media: { type: 'video', src: '/images/project3-opt.mp4' },
+    tags: ['Vanilla JS'],
     link: 'https://github.com/Edwardisaac4/movie-Landing-Page'
   },
   {
@@ -285,6 +290,7 @@ const projects = [
     desc: 'A high-end private jet charter booking experience focusing on premium design, fast response times, and ease of use.',
     tech: ['React', 'Tailwind CSS', 'Typescript'],
     media: { type: 'image', src: '/images/ean-jets.webp' },
+    tags: ['React'],
     link: 'https://eanjets.aero'
   },
   {
@@ -293,6 +299,7 @@ const projects = [
     desc: 'A modern, high-end real estate application featuring seamless property browsing, interactive layouts, smooth animations with Framer Motion, and a polished user interface built for high-end clients.',
     tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Radix UI', 'Typescript'],
     media: { type: 'video', src: '/project videos/Luxe-opt.mp4' },
+    tags: ['React'],
     link: 'https://github.com/Edwardisaac4/Luxe-Estates'
   },
   {
@@ -301,6 +308,7 @@ const projects = [
     desc: 'A professional aviation dashboard template built for private jet services, charter flights, and fleet management, focusing on clean information architecture and high performance.',
     tech: ['React', 'Vite', 'Tailwind CSS', 'Radix UI'],
     media: { type: 'video', src: '/project videos/EAN-opt.mp4' },
+    tags: ['React'],
     link: 'https://github.com/Edwardisaac4/EAN-Aviation-Temp'
   },
   {
@@ -309,6 +317,7 @@ const projects = [
     desc: 'An AI-powered resume analyzer that allows users to upload PDF resumes, parse the content, and evaluate candidates qualifications against job descriptions using modern frontend parsing and state management.',
     tech: ['React Router v7', 'Vite', 'Tailwind CSS', 'PDF.js', 'Zustand'],
     media: { type: 'video', src: '/project videos/SyntaxHire-opt.mp4' },
+    tags: ['React', 'AI'],
     link: 'https://github.com/Edwardisaac4/Resume-Analyzer'
   },
   {
@@ -317,6 +326,7 @@ const projects = [
     desc: 'A premium, highly interactive developer portfolio utilizing Three.js 3D elements, GSAP scroll-triggered animations, and a modern glassmorphism aesthetic to deliver a stunning visual experience.',
     tech: ['React', 'Vite', 'Three.js', 'React Three Fiber', 'GSAP', 'Tailwind CSS'],
     media: { type: 'video', src: '/project videos/Portfolio-opt.mp4' },
+    tags: ['React', 'Three.js'],
     link: 'https://github.com/Edwardisaac4/New-Portfolio'
   },
   {
@@ -325,6 +335,7 @@ const projects = [
     desc: 'A visually stunning gaming landing page clone of Zentry featuring complex immersive scroll animations, dynamic video components, custom hover effects, and a highly interactive design.',
     tech: ['React', 'Vite', 'GSAP', 'Tailwind CSS', 'Framer Motion'],
     media: { type: 'video', src: '/project videos/new-gaming-opt.mp4' },
+    tags: ['React'],
     link: 'https://github.com/Edwardisaac4/new-gaming'
   },
   {
@@ -333,9 +344,16 @@ const projects = [
     desc: 'A High End Landing Page with Smooth Animations and Responsive Design.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     media: { type: 'video', src: '/project videos/zentry-clone-opt.mp4' },
+    tags: ['Vanilla JS'],
     link: 'https://github.com/Edwardisaac4/Zentry-Clone'
   }
 ];
+
+/**
+ * Filter buttons on the Work page, in display order. "All" shows every project;
+ * the rest match against each project's `tags`.
+ */
+const projectFilters = ["All", "React", "Three.js", "Vanilla JS", "AI"];
 
 /**
  * Categorized skills displayed on the dedicated Skills page.
@@ -381,15 +399,10 @@ const skillCategories = [
 ];
 
 /**
- * Footer navigation links.
+ * Links for the mobile menu and the footer: Home plus the main nav pages.
+ * These are routes rather than #anchors so they work from every page.
  */
-const menuLinks = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "/contact" },
-];
+const menuLinks = [{ name: "Home", link: "/" }, ...navLinks];
 
 /**
  * Direct contact channels listed on the dedicated Contact page.
@@ -451,6 +464,7 @@ export {
   skillCategories,
   navLinks,
   projects,
+  projectFilters,
   menuLinks,
   contactDetails,
   contactSteps,

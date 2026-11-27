@@ -167,6 +167,49 @@ section {
         }
       }
     }
+
+    /* While the mobile menu is open the bar is solid, even at the top of the page */
+    &.menu-open {
+      @apply bg-black;
+    }
+
+    .nav-actions {
+      @apply flex items-center gap-3;
+    }
+
+    .menu-toggle {
+      @apply lg:hidden relative size-10 shrink-0 rounded-lg border border-white/15 bg-black-200/60 cursor-pointer transition-colors duration-300 hover:border-white/40;
+    }
+
+    .menu-line {
+      @apply absolute left-1/2 top-1/2 -ml-2.5 -mt-px h-0.5 w-5 rounded-full bg-white-50 transition-all duration-300;
+    }
+
+    /* Hidden with `invisible` rather than unmounted, so it can fade, and its
+       links drop out of the tab order while it's closed */
+    .mobile-menu {
+      @apply lg:hidden absolute top-full left-0 w-full px-5 md:px-20 pb-6 bg-black border-b border-white/10 invisible opacity-0 -translate-y-2 transition-all duration-300;
+
+      &.open {
+        @apply visible opacity-100 translate-y-0;
+      }
+
+      ul {
+        @apply max-w-[1400px] mx-auto flex flex-col;
+      }
+
+      a {
+        @apply block py-4 text-lg text-white-50 border-b border-white/5 transition-colors duration-300 hover:text-white;
+
+        &.active {
+          @apply text-blue-400 font-semibold;
+        }
+      }
+    }
+  }
+
+  .nav-backdrop {
+    @apply fixed inset-0 z-90 bg-black/40 lg:hidden;
   }
 
   .app-showcase {

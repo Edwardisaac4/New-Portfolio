@@ -107,6 +107,8 @@ const Hero = () => {
                             className="md:w-78 md:h-14 w-57 h-10"
                             id="button"
                             text="See My Work"
+                            to="/work"
+                            scrollTarget="work"
                         />
                     </div>
                 </header>
