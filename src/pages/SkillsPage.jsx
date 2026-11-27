@@ -32,7 +32,7 @@ const SkillsPage = () => {
                     <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.3em] text-blue-400 mb-3">
                         ⚡ Technical Arsenal & Core Competencies
                     </p>
-                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6">
+                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-white-50 to-blue-400 bg-clip-text text-transparent mb-6">
                         Skills & Expertise
                     </h1>
                     <p className="text-base sm:text-lg text-white-500 leading-relaxed">
@@ -85,7 +85,7 @@ const SkillsPage = () => {
                                     <div className="w-12 h-12 mb-4 drop-shadow-md">
                                         <img
                                             src={icon.iconPath}
-                                            alt={icon.name}
+                                            alt=""
                                             className="w-full h-full object-contain"
                                             style={icon.isWhite ? { filter: "brightness(0) invert(1)" } : {}}
                                         />

@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TitleHeader from "../components/TitleHeader";
 import useInView from "../hooks/useInView";
+import { MOTION_OK } from "../hooks/useReducedMotion";
 import CanvasErrorBoundary from "../components/CanvasErrorBoundary";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,9 +41,11 @@ const About = () => {
   const gridRef = useRef(null);
 
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+    // With reduced motion the cards are simply there
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
       const cards = gsap.utils.toArray(".bento-card");
-      
+
       // More pronounced entrance animation
       gsap.fromTo(
         cards,
@@ -61,7 +64,7 @@ const About = () => {
         }
       );
     }, gridRef);
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

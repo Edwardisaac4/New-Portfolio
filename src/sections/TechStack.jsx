@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { techStackIcons } from "../constants";
+import { MOTION_OK, prefersReducedMotion } from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,7 +15,7 @@ const TechCard = ({ icon, index, bentoSize = "normal" }) => {
 
     const handleMouseMove = (e) => {
         const card = cardRef.current;
-        if (!card) return;
+        if (!card || prefersReducedMotion()) return; // no tilt with reduced motion
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
@@ -114,7 +115,7 @@ const TechCard = ({ icon, index, bentoSize = "normal" }) => {
             >
                 <img
                     src={icon.iconPath}
-                    alt={icon.name}
+                    alt=""
                     className="w-full h-full object-contain"
                     style={icon.isWhite ? { filter: "brightness(0) invert(1)" } : {}}
                     loading="lazy"
@@ -158,7 +159,10 @@ const TechStack = () => {
     const gridRef = useRef(null);
 
     useLayoutEffect(() => {
-        const ctx = gsap.context(() => {
+        // With reduced motion there's no pinning, no letter reveal, no marquee
+        // scroll and no spotlight: the section is just laid out as normal
+        const mm = gsap.matchMedia();
+        mm.add(MOTION_OK, () => {
             // Split title into characters
             const title = titleRef.current;
             if (title) {
@@ -175,9 +179,11 @@ const TechStack = () => {
 
             const cards = gsap.utils.toArray("[data-tech-card]");
 
-            // Initial state
+            // Initial state (set here rather than in CSS, so with reduced motion
+            // nothing starts hidden; this runs before the browser paints)
             gsap.set(cards, { y: 120, opacity: 0, rotateX: -50, scale: 0.85 });
             gsap.set(".tech-char", { y: 60, opacity: 0, rotateZ: 8 });
+            gsap.set(".tech-subtitle", { y: 20, opacity: 0 });
 
             const tl = gsap.timeline({
                 scrollTrigger: {
@@ -271,7 +277,7 @@ const TechStack = () => {
             return () => cleanups.forEach((cleanup) => cleanup());
         }, sectionRef);
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (
@@ -295,14 +301,14 @@ const TechStack = () => {
             <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-6 py-20 md:px-10">
                 {/* Header */}
                 <div className="mb-12 text-center md:mb-16">
-                    <p
-                        className="tech-subtitle text-sm uppercase tracking-[0.3em] text-blue-50 opacity-0"
-                        style={{ transform: "translateY(20px)" }}
-                    >
+                    <p className="tech-subtitle text-sm uppercase tracking-[0.3em] text-blue-50">
                         ⚡ Tools That Power My Creations
                     </p>
+                    {/* The label keeps the heading readable as one phrase after the
+                        animation splits it into a span per letter */}
                     <h2
                         ref={titleRef}
+                        aria-label="My Preferred Tech Stack"
                         className="mt-4 text-4xl font-bold leading-[0.95] md:text-6xl lg:text-7xl"
                         style={{
                             background:

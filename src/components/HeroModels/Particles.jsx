@@ -1,5 +1,11 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
+import useReducedMotion from "../../hooks/useReducedMotion";
+
+// With reduced motion the particles hold still at this moment of their fall.
+// At time 0 they'd all sit at their start height, above the view; by 600s
+// they're spread over the scene the way they look mid-animation.
+const STILL_TIME = 600;
 
 // Generate data outside the component to avoid React purity lint errors
 const buildParticleData = (count) => {
@@ -20,6 +26,7 @@ const buildParticleData = (count) => {
 
 const Particles = ({ count = 2000 }) => {
     const pointsRef = useRef();
+    const reducedMotion = useReducedMotion();
 
     // Create the geometry data only once, calling the external pure-like function
     const { positions, randoms } = useMemo(() => buildParticleData(count), [count]);
@@ -32,7 +39,7 @@ const Particles = ({ count = 2000 }) => {
     // Only update ONE variable (time) every frame instead of thousands of arrays
     useFrame((state) => {
         if (pointsRef.current) {
-            pointsRef.current.material.uniforms.uTime.value = state.clock.elapsedTime;
+            pointsRef.current.material.uniforms.uTime.value = reducedMotion ? STILL_TIME : state.clock.elapsedTime;
         }
     });
 

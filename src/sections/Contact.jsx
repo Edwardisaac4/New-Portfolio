@@ -6,6 +6,7 @@ import TitleHeader from "../components/TitleHeader";
 import ContactForm from "../components/ContactForm";
 import { socialImgs } from "../constants";
 import useInView from "../hooks/useInView";
+import { MOTION_OK } from "../hooks/useReducedMotion";
 import CanvasErrorBoundary from "../components/CanvasErrorBoundary";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,9 +27,11 @@ const Contact = () => {
   // Create the globe's WebGL canvas only when it gets close, and pause it when scrolled away
   const { inView: globeInView, hasEntered: globeHasEntered } = useInView(globeContainerRef, { rootMargin: "200px" });
 
-  // GSAP Animations
+  // GSAP Animations. With reduced motion the section isn't pinned and nothing
+  // slides in: the globe and form are simply there, and the button stays put.
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
       // Pinning the section
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -81,7 +84,7 @@ const Contact = () => {
       }
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

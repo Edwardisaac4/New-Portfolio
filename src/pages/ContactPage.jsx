@@ -66,7 +66,7 @@ const ContactPage = () => {
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-blue-400 sm:text-sm">
             📬 Let's Build Something Together
           </p>
-          <h1 className="mb-6 bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl">
+          <h1 className="mb-6 bg-gradient-to-r from-white via-white-50 to-blue-400 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl">
             Get In Touch
           </h1>
           <p className="text-base leading-relaxed text-white/60 sm:text-lg">

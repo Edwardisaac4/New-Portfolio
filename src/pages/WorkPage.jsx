@@ -32,7 +32,7 @@ const WorkPage = () => {
                     <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.3em] text-blue-400 mb-3">
                         📁 Curated Portfolio & Digital Creations
                     </p>
-                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6">
+                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-white-50 to-blue-400 bg-clip-text text-transparent mb-6">
                         Featured Work
                     </h1>
                     <p className="text-base sm:text-lg text-white-500 leading-relaxed">

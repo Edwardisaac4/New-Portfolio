@@ -24,7 +24,7 @@ const ExperiencePage = () => {
                     <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.3em] text-blue-400 mb-3">
                         💼 Career Journey & Work History
                     </p>
-                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-blue-100 to-blue-400 bg-clip-text text-transparent mb-6">
+                    <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-white-50 to-blue-400 bg-clip-text text-transparent mb-6">
                         Professional Experience
                     </h1>
                     <p className="text-base sm:text-lg text-white-500 leading-relaxed">
@@ -48,7 +48,7 @@ const ExperiencePage = () => {
                                     <div className="w-16 h-16 bg-black-200/80 rounded-2xl p-2.5 border border-white/10 flex items-center justify-center shrink-0 shadow-lg">
                                         <img
                                             src={card.logoPath}
-                                            alt={card.title}
+                                            alt={card.company}
                                             className="w-full h-full object-contain"
                                         />
                                     </div>

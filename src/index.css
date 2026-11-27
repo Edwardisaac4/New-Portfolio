@@ -8,6 +8,21 @@
   --gradient: radial-gradient(circle, #e5e5e5 0%, #fff 100%);
 }
 
+/* Visitors who ask their device for less motion get a still page: CSS animations
+   jump to their end, transitions are instant and scrolling jumps instead of
+   gliding. GSAP and the 3D scenes check the same setting in code
+   (src/hooks/useReducedMotion.js). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 html,
 body {
   width: 100dvw;

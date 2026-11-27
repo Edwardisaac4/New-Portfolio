@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import useDialogFocus from "../hooks/useDialogFocus.js";
 import emailjs from "@emailjs/browser";
 
 /** Quick-select chips so a visitor can label their enquiry without writing a subject line. */
@@ -89,6 +91,23 @@ const ContactForm = ({
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [modal, setModal] = useState({ open: false, success: true, message: "" });
+  const dialogRef = useRef(null);
+  const submitRef = useRef(null);
+  const dialogId = useId();
+
+  const closeModal = () => setModal((prev) => ({ ...prev, open: false }));
+
+  // While the pop-up is open, keyboard focus stays in it and Escape closes it.
+  // Focus then returns to Send, which lost it while disabled during sending.
+  useDialogFocus(modal.open, dialogRef, submitRef);
+  useEffect(() => {
+    if (!modal.open) return;
+    const closeOnEscape = (e) => {
+      if (e.key === "Escape") setModal((prev) => ({ ...prev, open: false }));
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [modal.open]);
 
   const validateField = (name, value) => {
     if (name === "name") return value.trim() ? "" : "Please tell me your name.";
@@ -274,6 +293,7 @@ const ContactForm = ({
               </p>
 
               <button
+                ref={submitRef}
                 type="submit"
                 disabled={loading}
                 className="magnetic-btn flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 px-8 py-4 font-semibold tracking-wide text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(82,174,255,0.4)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
@@ -311,13 +331,14 @@ const ContactForm = ({
         </div>
       </div>
 
-      {/* Success / error modal */}
-      {modal.open && (
+      {/* Success / error modal: the close button, Escape or a click outside closes it.
+          It renders into <body> so it always covers the whole screen; on the home page
+          the form sits in a column with a CSS perspective, which would otherwise
+          confine a position: fixed overlay to that column. */}
+      {modal.open && createPortal(
         <div
-          role="dialog"
-          aria-modal="true"
           className="fixed inset-0 z-9999 flex cursor-pointer items-center justify-center px-4"
-          onClick={() => setModal((prev) => ({ ...prev, open: false }))}
+          onClick={closeModal}
           style={{
             backgroundColor: "rgba(0, 0, 0, 0.75)",
             backdropFilter: "blur(8px)",
@@ -325,6 +346,11 @@ const ContactForm = ({
           }}
         >
           <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${dialogId}-title`}
+            aria-describedby={`${dialogId}-message`}
             className="relative w-full max-w-md cursor-default rounded-3xl border border-white/10 p-10 text-center"
             onClick={(e) => e.stopPropagation()}
             style={{
@@ -335,6 +361,15 @@ const ContactForm = ({
               animation: "modalScaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)",
             }}
           >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={closeModal}
+              className="absolute right-4 top-4 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/40 text-sm text-white transition-colors duration-200 hover:bg-white/10"
+            >
+              ✕
+            </button>
+
             <div
               className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full"
               style={{
@@ -356,15 +391,16 @@ const ContactForm = ({
               )}
             </div>
 
-            <h4 className="mb-3 text-2xl font-bold text-white">
+            <h2 id={`${dialogId}-title`} className="mb-3 text-2xl font-bold text-white">
               {modal.success ? "Message Sent! 🎉" : "Oops!"}
-            </h4>
+            </h2>
 
-            <p className="mb-8 text-base leading-relaxed text-white/60">{modal.message}</p>
+            <p id={`${dialogId}-message`} className="mb-8 text-base leading-relaxed text-white/60">{modal.message}</p>
 
             <p className="text-sm tracking-wide text-white/30">Click anywhere to dismiss</p>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <style>{`

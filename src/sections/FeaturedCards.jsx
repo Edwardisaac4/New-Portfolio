@@ -2,6 +2,7 @@ import { abilities } from "../constants"
 import { useEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import useReducedMotion, { MOTION_OK } from "../hooks/useReducedMotion"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,7 +10,10 @@ const FeatureCard = ({ imgPath, title, desc, index }) => {
     const flipperRef = useRef(null)
     const gradientFrontRef = useRef(null)
     const gradientBackRef = useRef(null)
-    
+    // Whether the card is flipped because a keyboard user tabbed to it
+    const flippedByFocus = useRef(false)
+    const reducedMotion = useReducedMotion()
+
     // Track flip state for mobile compatibility
     const [isFlipped, setIsFlipped] = useState(false)
 
@@ -34,6 +38,8 @@ const FeatureCard = ({ imgPath, title, desc, index }) => {
     const backGradient = backGradients[index % backGradients.length];
 
     useEffect(() => {
+        if (reducedMotion) return // the gradients stay still
+
         const tween = gsap.to([gradientFrontRef.current, gradientBackRef.current], {
             backgroundPosition: "200% 50%",
             duration: 6,
@@ -55,16 +61,17 @@ const FeatureCard = ({ imgPath, title, desc, index }) => {
             observer.disconnect()
             tween.kill()
         }
-    }, [])
+    }, [reducedMotion])
 
     useEffect(() => {
-        // Handle physical 3D flip based on state (works for both hover and mobile taps)
+        // Handle physical 3D flip based on state (works for both hover and mobile taps).
+        // With reduced motion the card turns over instantly instead of spinning.
         gsap.to(flipperRef.current, {
             rotateY: isFlipped ? 180 : 0,
-            duration: 0.8,
+            duration: reducedMotion ? 0 : 0.8,
             ease: isFlipped ? "back.out(1.2)" : "power3.out"
         });
-    }, [isFlipped])
+    }, [isFlipped, reducedMotion])
 
     const handleMouseEnter = () => {
         if (window.matchMedia("(pointer: fine)").matches) {
@@ -85,10 +92,28 @@ const FeatureCard = ({ imgPath, title, desc, index }) => {
         }
     }
 
+    // Keyboard users flip the card by tabbing to it. Mouse and touch focus don't
+    // count (they aren't :focus-visible), so taps still toggle as before.
+    const handleFocus = (e) => {
+        if (!e.currentTarget.matches(":focus-visible")) return
+        flippedByFocus.current = true
+        setIsFlipped(true)
+    }
+
+    const handleBlur = () => {
+        if (!flippedByFocus.current) return
+        flippedByFocus.current = false
+        setIsFlipped(false)
+    }
+
     return (
-        <div 
-            className="feature-card group relative w-[90%] max-w-[360px] mx-auto md:max-w-none md:mx-0 md:w-[calc(50%-1rem)] xl:w-[calc(33.33%-2rem)] h-[380px] md:h-[320px] opacity-0 translate-y-10 focus:outline-none cursor-pointer"
+        // Starts hidden only for visitors who get the entrance animation (motion-safe)
+        <div
+            tabIndex={0}
+            className="feature-card group relative w-[90%] max-w-[360px] mx-auto md:max-w-none md:mx-0 md:w-[calc(50%-1rem)] xl:w-[calc(33.33%-2rem)] h-[380px] md:h-[320px] motion-safe:opacity-0 motion-safe:translate-y-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 cursor-pointer"
             style={{ perspective: "1500px" }}
+            onFocus={handleFocus}
+            onBlur={handleBlur}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
             onClick={handleClick}
@@ -113,8 +138,8 @@ const FeatureCard = ({ imgPath, title, desc, index }) => {
 
                     <div className="relative size-20 md:size-24 flex justify-center items-center rounded-2xl bg-black-200 border border-black-50 mb-6 shadow-inner md:group-hover:border-white/30 transition-colors duration-500">
                         <img 
-                            src={imgPath} 
-                            alt={title} 
+                            src={imgPath}
+                            alt=""
                             className="size-10 md:size-12 object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]" 
                             loading="lazy"
                         />
@@ -166,8 +191,11 @@ const FeaturedCards = () => {
     const sectionRef = useRef(null)
 
     useEffect(() => {
-        let ctx = gsap.context(() => {
-            gsap.fromTo(".header-text", 
+        // With reduced motion the heading and cards are simply there (their
+        // hidden start state is motion-safe only, see the classes below)
+        const mm = gsap.matchMedia()
+        mm.add(MOTION_OK, () => {
+            gsap.fromTo(".header-text",
                 { y: 50, opacity: 0 },
                 { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.2, scrollTrigger: {
                     trigger: sectionRef.current,
@@ -186,14 +214,14 @@ const FeaturedCards = () => {
             )
         }, sectionRef)
 
-        return () => ctx.revert()
+        return () => mm.revert()
     }, [])
 
     return (
         <section ref={sectionRef} className="w-full section-padding relative z-10" id="abilities">
             <div className="mx-auto flex flex-col items-center mb-10 md:mb-16">
-                <h2 className="header-text text-3xl md:text-5xl font-bold text-center mb-4 text-white opacity-0 translate-y-10">Why Hire Me?</h2>
-                <p className="header-text text-white-50 text-center max-w-2xl text-base md:text-lg opacity-0 translate-y-10">
+                <h2 className="header-text text-3xl md:text-5xl font-bold text-center mb-4 text-white motion-safe:opacity-0 motion-safe:translate-y-10">Why Hire Me?</h2>
+                <p className="header-text text-white-50 text-center max-w-2xl text-base md:text-lg motion-safe:opacity-0 motion-safe:translate-y-10">
                     A unique blend of engineering excellence, user-centric design, and reliable delivery.
                 </p>
             </div>

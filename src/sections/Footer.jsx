@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { socialImgs, menuLinks } from "../constants";
+import { MOTION_OK, prefersReducedMotion } from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,9 +32,10 @@ const Footer = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // GSAP Animations
+  // GSAP Animations, skipped when the visitor has asked for reduced motion
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
       // Parallax reveal effect
       if (footerContentRef.current) {
         gsap.fromTo(
@@ -74,11 +76,11 @@ const Footer = () => {
       }
     }, footerRef);
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
   };
 
   return (
@@ -176,6 +178,8 @@ const Footer = () => {
 
           <button
             ref={backToTopRef}
+            type="button"
+            aria-label="Back to top"
             onClick={scrollToTop}
             className="group flex items-center justify-center w-16 h-16 rounded-full bg-black-200 border border-white-500/20 text-white transition-colors hover:bg-blue-500 hover:border-blue-400 hover:shadow-[0_0_20px_rgba(82,174,255,0.4)]"
           >

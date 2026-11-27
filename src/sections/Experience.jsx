@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TitleHeader from "../components/TitleHeader";
 import { expCards } from "../constants";
 import Glowcard from "../components/Glowcard";
+import { MOTION_OK } from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,7 +13,9 @@ const Experience = () => {
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+    // With reduced motion the cards and the full accent line are simply there
+    const mm = gsap.matchMedia();
+    mm.add(MOTION_OK, () => {
       const cards = gsap.utils.toArray(".exp-card-wrapper");
 
       cards.forEach((card) => {
@@ -42,7 +45,7 @@ const Experience = () => {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -73,7 +76,7 @@ const Experience = () => {
                 <Glowcard card={card}>
                   <div className="flex items-center gap-4 mt-5">
                     <div className="w-14 h-14 bg-black-200/80 backdrop-blur-sm rounded-full flex items-center justify-center p-2 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)] drop-shadow-xl group-hover:scale-110 transition-transform duration-500">
-                      <img src={card.logoPath} alt={card.title} className="w-full h-full object-contain" loading="lazy" />
+                      <img src={card.logoPath} alt={card.company} className="w-full h-full object-contain" loading="lazy" />
                     </div>
                     <div>
                       <p className="text-white font-semibold text-lg">{card.title}</p>

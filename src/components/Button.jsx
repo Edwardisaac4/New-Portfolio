@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+import { prefersReducedMotion } from "../hooks/useReducedMotion.js"
 
 /**
  * A call-to-action link that smoothly scrolls to a section of the current page.
@@ -27,7 +28,7 @@ const Button = ({ className, id, text, to, scrollTarget }) => {
         const navbarHeight = document.querySelector(".navbar")?.offsetHeight ?? 0
         window.scrollTo({
             top: target.getBoundingClientRect().top + window.scrollY - navbarHeight,
-            behavior: "smooth",
+            behavior: prefersReducedMotion() ? "instant" : "smooth",
         })
     }
 

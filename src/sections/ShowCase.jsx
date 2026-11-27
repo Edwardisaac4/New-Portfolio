@@ -5,6 +5,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../constants'
 import LazyVideo from '../components/LazyVideo.jsx'
+import { MOTION_OK, prefersReducedMotion } from '../hooks/useReducedMotion.js'
+import useDialogFocus from '../hooks/useDialogFocus.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -53,39 +55,50 @@ const ShowCase = () => {
 
     // Videos are lazy-loaded via the LazyVideo component — no hook needed
 
+    // While a project is open, keyboard focus stays in it, then returns to its button
+    useDialogFocus(Boolean(activeProject), expandedRef)
+
     useGSAP(() => {
+        // Nothing below runs with reduced motion: the cards are simply there,
+        // with no fade-in, skew or parallax
         const mm = gsap.matchMedia()
-
-        // ── SHARED: pre-promote card children (all screen sizes) ────────────
-        const cardEls = containerRef.current?.querySelectorAll(
-            '.card-number, .card-title, .card-desc, .card-btn, .card-media'
-        )
-        if (cardEls) gsap.set(cardEls, { force3D: true, willChange: 'transform, opacity' })
-
-        // ── SHARED: Staggered children (runs on ALL devices) ────────────────
         const items = gsap.utils.toArray('.project-item')
-        items.forEach((item) => {
-            const targets = item.querySelectorAll(
+
+        // ── SHARED: Staggered children (runs on ALL screen sizes) ───────────
+        mm.add(MOTION_OK, () => {
+            // Pre-promote card children
+            const cardEls = containerRef.current?.querySelectorAll(
                 '.card-number, .card-title, .card-desc, .card-btn, .card-media'
             )
-            gsap.from(targets, {
-                opacity: 0,
-                y: 30,
-                duration: 0.8,
-                stagger: 0.1,
-                ease: 'power3.out',
-                force3D: true,
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse',
-                    fastScrollEnd: true,
-                }
+            if (cardEls) gsap.set(cardEls, { force3D: true, willChange: 'transform, opacity' })
+
+            items.forEach((item) => {
+                const targets = item.querySelectorAll(
+                    '.card-number, .card-title, .card-desc, .card-btn, .card-media'
+                )
+                gsap.from(targets, {
+                    opacity: 0,
+                    y: 30,
+                    duration: 0.8,
+                    stagger: 0.1,
+                    ease: 'power3.out',
+                    force3D: true,
+                    scrollTrigger: {
+                        trigger: item,
+                        start: 'top 85%',
+                        toggleActions: 'play none none reverse',
+                        fastScrollEnd: true,
+                    }
+                })
             })
+
+            return () => {
+                if (cardEls) gsap.set(cardEls, { willChange: 'auto' })
+            }
         })
 
         // ── DESKTOP ONLY: Skew + Parallax (≥1024px) ─────────────────────────
-        mm.add('(min-width: 1024px)', () => {
+        mm.add(`(min-width: 1024px) and ${MOTION_OK}`, () => {
             const skewContainer = containerRef.current?.querySelector('.skew-container')
             const parallaxEls = containerRef.current?.querySelectorAll('.parallax-media')
 
@@ -128,10 +141,7 @@ const ShowCase = () => {
             }
         })
 
-        return () => {
-            mm.revert()
-            if (cardEls) gsap.set(cardEls, { willChange: 'auto' })
-        }
+        return () => mm.revert()
     }, { scope: containerRef })
 
     const openProject = useCallback((project, cardEl) => {
@@ -147,6 +157,8 @@ const ShowCase = () => {
         const { _fromRect: r } = activeProject
         const el = expandedRef.current
         const isMobile = window.innerWidth < 768
+        // With reduced motion the project opens in place instead of zooming out of its card
+        const instant = prefersReducedMotion()
 
         gsap.set(el, {
             top: r.top, left: r.left,
@@ -160,13 +172,13 @@ const ShowCase = () => {
             width: isMobile ? '100vw' : 'calc(100vw - 2rem)',
             height: isMobile ? '100dvh' : 'calc(100vh - 2rem)',
             borderRadius: isMobile ? '0px' : '24px',
-            duration: 0.65,
+            duration: instant ? 0 : 0.65,
             ease: 'power4.inOut',
             force3D: true,
             onComplete: () => {
                 gsap.fromTo('.expanded-content > *',
                     { opacity: 0, y: 20 },
-                    { opacity: 1, y: 0, duration: 0.4, stagger: 0.07, ease: 'power3.out', force3D: true }
+                    { opacity: 1, y: 0, duration: instant ? 0 : 0.4, stagger: instant ? 0 : 0.07, ease: 'power3.out', force3D: true }
                 )
                 isAnimating.current = false
             }
@@ -174,7 +186,7 @@ const ShowCase = () => {
 
         gsap.fromTo('.showcase-backdrop',
             { opacity: 0 },
-            { opacity: 1, duration: 0.35, ease: 'power2.out' }
+            { opacity: 1, duration: instant ? 0 : 0.35, ease: 'power2.out' }
         )
     }, { dependencies: [activeProject], scope: document.body })
 
@@ -184,17 +196,18 @@ const ShowCase = () => {
 
         const el = expandedRef.current
         const { _fromRect: r } = activeProject
+        const instant = prefersReducedMotion()
 
         gsap.to('.expanded-content > *', {
             opacity: 0, y: 12,
-            duration: 0.2, stagger: 0.04,
+            duration: instant ? 0 : 0.2, stagger: instant ? 0 : 0.04,
             ease: 'power2.in',
             onComplete: () => {
                 gsap.to(el, {
                     top: r.top, left: r.left,
                     width: r.width, height: r.height,
                     borderRadius: '16px',
-                    duration: 0.6, ease: 'power4.inOut',
+                    duration: instant ? 0 : 0.6, ease: 'power4.inOut',
                     onComplete: () => {
                         setActiveProject(null)
                         isAnimating.current = false
@@ -203,7 +216,7 @@ const ShowCase = () => {
             }
         })
 
-        gsap.to('.showcase-backdrop', { opacity: 0, duration: 0.4, ease: 'power2.in' })
+        gsap.to('.showcase-backdrop', { opacity: 0, duration: instant ? 0 : 0.4, ease: 'power2.in' })
     }, [activeProject])
 
     useGSAP(() => {
@@ -226,6 +239,9 @@ const ShowCase = () => {
             {activeProject && (
                 <div
                     ref={expandedRef}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="showcase-project-title"
                     className="fixed z-50 overflow-hidden bg-[#0a0a0a] border border-white/10 shadow-2xl flex flex-col opacity-0"
                     style={{ willChange: 'top, left, width, height, border-radius' }}
                 >
@@ -246,6 +262,8 @@ const ShowCase = () => {
                         )}
                         <div className="absolute bottom-0 left-0 right-0 h-28 bg-linear-to-t from-[#0a0a0a] to-transparent" />
                         <button
+                            type="button"
+                            aria-label="Close project"
                             onClick={closeProject}
                             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-white/10 transition-colors duration-200 cursor-pointer z-10 text-sm"
                         >
@@ -257,7 +275,7 @@ const ShowCase = () => {
                         <p className="text-[10px] sm:text-xs font-mono text-blue-400 font-semibold tracking-[0.2em] uppercase">
                             {String(activeProject.id + 1).padStart(2, '0')} // Project
                         </p>
-                        <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-white">
+                        <h2 id="showcase-project-title" className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-white">
                             {activeProject.title}
                         </h2>
                         <p className="text-sm sm:text-base md:text-lg text-white/55 leading-relaxed max-w-2xl">
@@ -275,7 +293,7 @@ const ShowCase = () => {
                                 className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold transition-colors duration-200">
                                 {activeProject.link.includes('github.com') ? 'View on GitHub →' : 'Visit Live Site →'}
                             </a>
-                            <button onClick={closeProject}
+                            <button type="button" onClick={closeProject}
                                 className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full border border-white/20 hover:border-white/40 text-white/60 hover:text-white text-xs sm:text-sm font-semibold transition-colors duration-200 cursor-pointer">
                                 ← Back
                             </button>
