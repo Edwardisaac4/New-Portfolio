@@ -224,9 +224,15 @@ const expCards = [
 
 
 /**
- * Social media links displayed in the Footer.
+ * Social media links displayed in the Footer, the home Contact section and the
+ * Contact page.
  */
 const socialImgs = [
+  {
+    name: "GitHub",
+    imgPath: "/images/icons/github.svg",
+    url: "https://github.com/Edwardisaac4",
+  },
   {
     name: "Instagram",
     imgPath: "/images/icons/instagram.svg",
@@ -255,6 +261,9 @@ const socialImgs = [
  * `link` can be a GitHub repo or a live site; the button label adapts to it.
  * Image media can add a `srcSet` of smaller copies so phones and 1x screens
  * don't download the full-size screenshot.
+ * Video media should have a `poster`: a still shown while the video loads, and
+ * all that shows for visitors who have asked for reduced motion. Run
+ * `npm run make:posters` to (re)generate the files from the videos.
  * `tags` drive the filters on the Work page; each one should be listed in
  * `projectFilters` below or it won't get a filter button.
  */
@@ -282,7 +291,7 @@ const projects = [
     title: 'Movie Landing Page',
     desc: 'A responsive website that allows users to browse and search for movies and anime. It features a modern UI with a dark theme and smooth animations. The website is built with Vanilla JS, HTML, CSS and uses the IMDB API to fetch movie and anime data.',
     tech: ['HTML', 'CSS', 'Vanilla JS', 'IMDB API'],
-    media: { type: 'video', src: '/images/project3-opt.mp4' },
+    media: { type: 'video', src: '/images/project3-opt.mp4', poster: '/images/posters/movie-landing-page.webp' },
     tags: ['Vanilla JS'],
     link: 'https://github.com/Edwardisaac4/movie-Landing-Page'
   },
@@ -300,7 +309,7 @@ const projects = [
     title: 'Luxe Estates',
     desc: 'A modern, high-end real estate application featuring seamless property browsing, interactive layouts, smooth animations with Framer Motion, and a polished user interface built for high-end clients.',
     tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Radix UI', 'Typescript'],
-    media: { type: 'video', src: '/project videos/Luxe-opt.mp4' },
+    media: { type: 'video', src: '/project videos/Luxe-opt.mp4', poster: '/images/posters/luxe-estates.webp' },
     tags: ['React'],
     link: 'https://github.com/Edwardisaac4/Luxe-Estates'
   },
@@ -309,7 +318,7 @@ const projects = [
     title: 'EAN Aviation Temp',
     desc: 'A professional aviation dashboard template built for private jet services, charter flights, and fleet management, focusing on clean information architecture and high performance.',
     tech: ['React', 'Vite', 'Tailwind CSS', 'Radix UI'],
-    media: { type: 'video', src: '/project videos/EAN-opt.mp4' },
+    media: { type: 'video', src: '/project videos/EAN-opt.mp4', poster: '/images/posters/ean-aviation-temp.webp' },
     tags: ['React'],
     link: 'https://github.com/Edwardisaac4/EAN-Aviation-Temp'
   },
@@ -318,7 +327,7 @@ const projects = [
     title: 'Resume Analyser',
     desc: 'An AI-powered resume analyzer that allows users to upload PDF resumes, parse the content, and evaluate candidates qualifications against job descriptions using modern frontend parsing and state management.',
     tech: ['React Router v7', 'Vite', 'Tailwind CSS', 'PDF.js', 'Zustand'],
-    media: { type: 'video', src: '/project videos/SyntaxHire-opt.mp4' },
+    media: { type: 'video', src: '/project videos/SyntaxHire-opt.mp4', poster: '/images/posters/resume-analyser.webp' },
     tags: ['React', 'AI'],
     link: 'https://github.com/Edwardisaac4/Resume-Analyzer'
   },
@@ -327,7 +336,7 @@ const projects = [
     title: 'New Portfolio',
     desc: 'A premium, highly interactive developer portfolio utilizing Three.js 3D elements, GSAP scroll-triggered animations, and a modern glassmorphism aesthetic to deliver a stunning visual experience.',
     tech: ['React', 'Vite', 'Three.js', 'React Three Fiber', 'GSAP', 'Tailwind CSS'],
-    media: { type: 'video', src: '/project videos/Portfolio-opt.mp4' },
+    media: { type: 'video', src: '/project videos/Portfolio-opt.mp4', poster: '/images/posters/new-portfolio.webp' },
     tags: ['React', 'Three.js'],
     link: 'https://github.com/Edwardisaac4/New-Portfolio'
   },
@@ -336,7 +345,7 @@ const projects = [
     title: 'New Gaming',
     desc: 'A visually stunning gaming landing page clone of Zentry featuring complex immersive scroll animations, dynamic video components, custom hover effects, and a highly interactive design.',
     tech: ['React', 'Vite', 'GSAP', 'Tailwind CSS', 'Framer Motion'],
-    media: { type: 'video', src: '/project videos/new-gaming-opt.mp4' },
+    media: { type: 'video', src: '/project videos/new-gaming-opt.mp4', poster: '/images/posters/new-gaming.webp' },
     tags: ['React'],
     link: 'https://github.com/Edwardisaac4/new-gaming'
   },
@@ -345,7 +354,7 @@ const projects = [
     title: 'Zentry Clone',
     desc: 'A High End Landing Page with Smooth Animations and Responsive Design.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    media: { type: 'video', src: '/project videos/zentry-clone-opt.mp4' },
+    media: { type: 'video', src: '/project videos/zentry-clone-opt.mp4', poster: '/images/posters/zentry-clone.webp' },
     tags: ['Vanilla JS'],
     link: 'https://github.com/Edwardisaac4/Zentry-Clone'
   }

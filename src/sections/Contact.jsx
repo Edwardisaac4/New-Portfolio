@@ -115,7 +115,7 @@ const Contact = () => {
           </div>
 
           {/* Social Links */}
-          <div className="mt-8 flex w-full justify-center gap-6 lg:justify-start">
+          <div className="mt-8 flex w-full flex-wrap justify-center gap-4 sm:gap-6 lg:justify-start">
             {socialImgs.map((social) => (
               <a
                 key={social.name}
@@ -124,7 +124,7 @@ const Contact = () => {
                 rel="noopener noreferrer"
                 title={social.name}
                 aria-label={social.name}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black-200/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_20px_rgba(82,174,255,0.4)]"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black-200/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_20px_rgba(82,174,255,0.4)]"
               >
                 <img src={social.imgPath} alt="" width={20} height={20} loading="lazy" className="h-5 w-5 object-contain" style={{ filter: "invert(1) brightness(2)" }} />
               </a>

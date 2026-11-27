@@ -138,7 +138,7 @@ const ContactPage = () => {
               <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
                 Elsewhere on the internet
               </p>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {socialImgs.map((social) => (
                   <a
                     key={social.name}
@@ -147,7 +147,7 @@ const ContactPage = () => {
                     rel="noopener noreferrer"
                     title={social.name}
                     aria-label={social.name}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_20px_rgba(82,174,255,0.4)]"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_20px_rgba(82,174,255,0.4)]"
                   >
                     <img
                       src={social.imgPath}
