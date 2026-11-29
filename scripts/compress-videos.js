@@ -1,5 +1,7 @@
 /**
- * Re-encodes the project preview videos to web-friendly H.264 (max 1280 wide, CRF 28, no audio).
+ * Re-encodes the project preview videos to web-friendly H.264 (max 1280 wide, CRF 28, no audio),
+ * with the index (moov atom) at the start of the file so browsers can begin playing before
+ * the whole video has downloaded.
  * Run with: npm run compress:videos
  *
  * NOTE: the source files below are intentionally NOT in the working tree — they were removed
@@ -42,7 +44,7 @@ for (const item of videos) {
 
   console.log(`Compressing ${item.in} (${(beforeSize / (1024 * 1024)).toFixed(2)} MB)...`);
 
-  const cmd = `"${ffmpegPath}" -y -i "${inPath}" -vf "scale='min(1280,iw)':-2" -c:v libx264 -crf 28 -an -preset fast -pix_fmt yuv420p "${outPath}"`;
+  const cmd = `"${ffmpegPath}" -y -i "${inPath}" -vf "scale='min(1280,iw)':-2" -c:v libx264 -crf 28 -an -preset fast -pix_fmt yuv420p -movflags +faststart "${outPath}"`;
 
   try {
     execSync(cmd, { stdio: 'inherit' });
