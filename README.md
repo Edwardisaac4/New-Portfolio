@@ -1,18 +1,58 @@
-# React + Vite
+# Isaac Edward — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio of Isaac Edward, a Full Stack Developer based in Lagos, Nigeria.
 
-Currently, two official plugins are available:
+**Live site:** [new-portfolio-opal-five.vercel.app](https://new-portfolio-opal-five.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![The home page: "Shaping ideas into real projects that deliver results", beside a 3D model of a desk setup](public/images/og-image.jpg)
 
-## React Compiler
+## Highlights
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- An interactive 3D hero (React Three Fiber with bloom) that loads only after the page is usable
+- GSAP scroll animations, all switched off for visitors whose device is set to reduce motion
+- Work, Experience, Skills and Contact pages, a 404 page and a downloadable CV
+- Accessible by default: a phone menu, keyboard-friendly dialogs, one `<h1>` per page and labelled controls
+- Search and sharing: per-page titles and descriptions, a link-preview image, a sitemap and structured data
 
-Note: This will impact Vite dev & build performances.
+## Tech stack
 
-## Expanding the ESLint configuration
+React 19 with the React Compiler · Vite · Tailwind CSS 4 · GSAP · Three.js / React Three Fiber · React Router · Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Running it locally
+
+Requires Node.js 20.19+ or 22.12+ (Vite 8's minimum).
+
+```bash
+npm install
+npm run dev       # dev server at http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+npm run lint
+```
+
+## Project structure
+
+```text
+src/
+  App.jsx             routes, and the home page's lazily mounted sections
+  sections/           home page sections (Hero, About, ShowCase, Experience, ...)
+  pages/              /work, /experience, /skills, /contact and the 404 page
+  components/         shared UI: NavBar, Button, ContactForm, the 3D scenes
+  hooks/              useReducedMotion, useDialogFocus, usePageMeta, ...
+  constants/index.js  the site's content: projects, jobs, skills, links
+public/               images, videos, the 3D model, the CV, robots.txt, sitemap.xml
+scripts/              video compression and poster generation (ffmpeg)
+design/               source artwork that isn't deployed
+```
+
+## Updating content
+
+Most of the text lives in `src/constants/index.js`.
+
+- **Add a project:** add an entry to `projects`, with `tags` for the Work page filters. For a video, give it a `poster` path and run `npm run make:posters`.
+- **Update the CV:** replace `public/Isaac-Edward-CV.pdf`.
+- **Add a page:** add its route in `src/App.jsx`, call `usePageMeta` in the page, and list it in `public/sitemap.xml`.
+
+## Performance
+
+The site is tuned for a GTmetrix A grade. Three.js loads only once the page is idle, below-the-fold sections mount one at a time, images are WebP with responsive sizes, and videos load only when they near the screen. Hashed assets are cached for a year; images, videos and the 3D model for a day (see `vercel.json`).
