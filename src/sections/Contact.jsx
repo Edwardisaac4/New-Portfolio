@@ -120,8 +120,8 @@ const Contact = () => {
               <a
                 key={social.name}
                 href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={social.url.startsWith("http") ? "_blank" : undefined}
+                rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
                 title={social.name}
                 aria-label={social.name}
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/10 bg-black-200/50 backdrop-blur-md transition-all duration-300 hover:-translate-y-2 hover:scale-110 hover:border-blue-400 hover:bg-blue-500/10 hover:shadow-[0_0_20px_rgba(82,174,255,0.4)]"

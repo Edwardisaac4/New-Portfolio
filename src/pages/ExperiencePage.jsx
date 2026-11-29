@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import Footer from "../sections/Footer";
-import { expCards } from "../constants";
+import { cvPath, expCards } from "../constants";
 
 const ExperiencePage = () => {
     return (
@@ -56,6 +56,7 @@ const ExperiencePage = () => {
                                         <h2 className="text-xl font-bold text-white">
                                             {card.title}
                                         </h2>
+                                        <p className="text-sm text-white/70">{card.company}</p>
                                         <span className="inline-block mt-1 px-3 py-1 text-xs font-mono rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">
                                             {card.date}
                                         </span>
@@ -94,9 +95,17 @@ const ExperiencePage = () => {
                         I am open to full-time engineering roles, freelance opportunities, and technical collaborations.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
+                        <a
+                            href={cvPath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-7 py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
+                        >
+                            Download CV (PDF) ↓
+                        </a>
                         <Link
                             to="/contact"
-                            className="px-7 py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
+                            className="px-7 py-3.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold text-sm transition-colors duration-200"
                         >
                             Contact Me Directly →
                         </Link>

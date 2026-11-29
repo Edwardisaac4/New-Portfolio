@@ -35,13 +35,18 @@ const words = [
 ];
 
 /**
- * Statistics shown in the Hero/About section counters.
+ * Statistics shown in the Hero/About section counters. Each one is backed by
+ * the CV or the live sites: the client accounts are from Greenware Tech, and
+ * the live sites are ean.aero, nbac.com.ng and eanjets.aero.
  */
 const counterItems = [
   { value: 1, suffix: "+", label: "Years of Experience" },
-  { value: 10, suffix: "+", label: "Satisfied Clients" },
-  { value: 10, suffix: "+", label: "Completed Projects" },
+  { value: 10, suffix: "+", label: "Client Accounts Supported" },
+  { value: 3, suffix: "", label: "Live Production Sites" },
 ];
+
+/** The downloadable CV, served from public/. */
+const cvPath = "/Isaac-Edward-CV.pdf";
 
 /**
  * Key abilities/skills displayed in the "Why Hire Me?" FeatureCards section.
@@ -194,16 +199,11 @@ const expCards = [
     logoPath: "/images/logos/ean-aviation.webp",
     company: "EAN Aviation",
     title: "Full Stack Developer",
-    date: "Present",
+    date: "Nov 2025 – Present",
     responsibilities: [
-      "Building and maintaining modern, responsive web applications.",
-      "Collaborating with the team to implement new features and improve UI/UX.",
-      "Optimizing web applications for maximum speed and scalability.",
-      "Sustaining Network Infrastructure.",
-      "Installing and Configuring Softwares.",
-      "Troubleshooting Hardware and Software Issues.",
-      "Data Backup and Recovery.",
-      "Network Security Management",
+      "Developed ean.aero, EAN Aviation's Next.js and TypeScript website, with service pages, an FBO pricing calculator, a blog and an admin dashboard for enquiries and pricing.",
+      "Developed nbac.com.ng, the platform for the Nigerian Business Aviation Conference, with delegate registration, Paystack and Stripe payments, and a role-based admin CMS.",
+      "Wrote AGENTS.md and agent skill files so AI-assisted development with Antigravity, Cursor and Claude stays consistent across both codebases.",
     ],
   },
   {
@@ -212,48 +212,54 @@ const expCards = [
     logoPath: "/images/logos/greenware.webp",
     company: "Greenware Tech",
     title: "Junior Web Developer",
-    date: "7 Months",
+    date: "Apr 2023 – Nov 2023",
     responsibilities: [
-      "Assisted in developing and maintaining web pages using HTML, CSS, and JavaScript.",
-      "Worked closely with senior developers to troubleshoot bugs and implement UI improvements.",
-      "Gained hands-on experience in modern frontend practices and responsive design concepts.",
-      "Helped In Tutoring Other Students In HTML, CSS, JavaScript, And Wordpress"
+      "Developed and maintained websites with clean, maintainable code using HTML, CSS, JavaScript and WordPress.",
+      "Helped onboard and train new interns and junior developers.",
+      "Supported 10+ client accounts by troubleshooting issues, shipping updates and keeping their sites performing well.",
+      "Took part in UI/UX design reviews, working with designers to improve user experience and accessibility.",
     ],
   }
 ];
 
 
+const github = {
+  name: "GitHub",
+  imgPath: "/images/icons/github.svg",
+  url: "https://github.com/Edwardisaac4",
+};
+const linkedin = {
+  name: "LinkedIn",
+  imgPath: "/images/icons/linkedin.svg",
+  url: "https://www.linkedin.com/in/edward-isaac-5b7544310/",
+};
+const email = {
+  name: "Email",
+  imgPath: "/images/icons/email.svg",
+  url: "mailto:eddiethedev4@gmail.com",
+};
+const x = {
+  name: "X",
+  imgPath: "/images/icons/x.svg",
+  url: "https://x.com/isaacdrumz4",
+};
+const instagram = {
+  name: "Instagram",
+  imgPath: "/images/icons/instagram.svg",
+  url: "https://www.instagram.com/isaacdrumz4",
+};
+
 /**
- * Social media links displayed in the Footer, the home Contact section and the
- * Contact page.
+ * Main social links, most important first: shown in the Footer and the home
+ * Contact section. Only http(s) links open in a new tab.
  */
-const socialImgs = [
-  {
-    name: "GitHub",
-    imgPath: "/images/icons/github.svg",
-    url: "https://github.com/Edwardisaac4",
-  },
-  {
-    name: "Instagram",
-    imgPath: "/images/icons/instagram.svg",
-    url: "https://www.instagram.com/isaacdrumz4",
-  },
-  {
-    name: "WhatsApp",
-    imgPath: "/images/icons/whatsapp.svg",
-    url: "https://wa.me/2347087374423",
-  },
-  {
-    name: "X",
-    imgPath: "/images/icons/x.svg",
-    url: "https://x.com/isaacdrumz4",
-  },
-  {
-    name: "LinkedIn",
-    imgPath: "/images/icons/linkedin.svg",
-    url: "https://www.linkedin.com/in/edward-isaac-5b7544310/",
-  },
-];
+const socialImgs = [github, linkedin, email, x];
+
+/**
+ * The Contact page's "Elsewhere on the internet" row. Email and WhatsApp have
+ * their own cards on that page (see contactDetails), so they aren't repeated.
+ */
+const contactPageSocials = [github, linkedin, x, instagram];
 
 /**
  * Projects displayed in the ShowCase (Work Space) section (the first two are
@@ -469,8 +475,10 @@ export {
   words,
   abilities,
   counterItems,
+  cvPath,
   expCards,
   socialImgs,
+  contactPageSocials,
   techStackIcons,
   skillCategories,
   navLinks,

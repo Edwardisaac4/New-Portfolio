@@ -80,7 +80,7 @@ const Experience = () => {
                     </div>
                     <div>
                       <p className="text-white font-semibold text-lg">{card.title}</p>
-                      <p className="text-white-500 text-sm">{card.date}</p>
+                      <p className="text-white-500 text-sm">{card.company}</p>
                     </div>
                   </div>
                 </Glowcard>
@@ -91,7 +91,7 @@ const Experience = () => {
                 <div className="relative group bg-gradient-to-br from-black-200/60 to-black-300/10 backdrop-blur-2xl rounded-3xl p-8 md:p-10 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(59,130,246,0.15)] overflow-hidden border border-white/5">
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-blue-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                   <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 relative z-10">{card.title}</h3>
-                  <p className="text-blue-400 text-lg font-medium mb-8 relative z-10">{card.date}</p>
+                  <p className="text-blue-400 text-lg font-medium mb-8 relative z-10">{card.company} · {card.date}</p>
                   <ul className="space-y-5 relative z-10">
                     {card.responsibilities.slice(0, 4).map((task, idx) => (
                       <li key={idx} className="flex gap-4 items-start group/item">

@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import Footer from "../sections/Footer";
 import ContactForm from "../components/ContactForm";
-import { contactDetails, contactSteps, socialImgs } from "../constants";
+import { contactDetails, contactSteps, contactPageSocials } from "../constants";
+import { lagosTime } from "../utils/lagosTime";
 
 /** Inline icon set keyed by the `icon` field on each contact detail. */
 const ICONS = {
@@ -28,21 +29,12 @@ const ICONS = {
 };
 
 const ContactPage = () => {
-  const [time, setTime] = useState("");
+  // Lagos clock so visitors can gauge whether they're catching me awake
+  // (it used to show the visitor's own time zone)
+  const [time, setTime] = useState(() => lagosTime.format(new Date()));
 
-  // Local clock so visitors can gauge whether they're catching me awake.
   useEffect(() => {
-    const updateTime = () => {
-      setTime(
-        new Date().toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-          timeZoneName: "short",
-        })
-      );
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 30000);
+    const interval = setInterval(() => setTime(lagosTime.format(new Date())), 30000);
     return () => clearInterval(interval);
   }, []);
 
@@ -85,7 +77,7 @@ const ContactPage = () => {
             <span className="text-white">Available for freelance work</span>
           </div>
           <span className="hidden h-4 w-px bg-white/15 sm:block" />
-          <span className="font-mono text-xs text-white/50">My local time: {time}</span>
+          <span className="font-mono text-xs text-white/50">Local time in Lagos: {time}</span>
         </div>
 
         {/* Contact details + form */}
@@ -139,7 +131,7 @@ const ContactPage = () => {
                 Elsewhere on the internet
               </p>
               <div className="flex flex-wrap gap-3">
-                {socialImgs.map((social) => (
+                {contactPageSocials.map((social) => (
                   <a
                     key={social.name}
                     href={social.url}

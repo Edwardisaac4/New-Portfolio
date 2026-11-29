@@ -4,16 +4,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { socialImgs, menuLinks } from "../constants";
 import { MOTION_OK, prefersReducedMotion } from "../hooks/useReducedMotion";
+import { lagosTime } from "../utils/lagosTime";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// Always Lagos time, whatever the visitor's own time zone, e.g. "03:45 PM GMT+1"
-const lagosTime = new Intl.DateTimeFormat("en-US", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Africa/Lagos",
-  timeZoneName: "short",
-});
 
 /**
  * The main site Footer.
@@ -122,8 +115,8 @@ const Footer = () => {
                   <li key={social.name}>
                     <a
                       href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={social.url.startsWith("http") ? "_blank" : undefined}
+                      rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="group flex items-center gap-3 text-white transition-colors hover:text-blue-400"
                     >
                       <img src={social.imgPath} alt="" width={16} height={16} loading="lazy" className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" style={{ filter: "invert(1)" }} />

@@ -1,6 +1,7 @@
 import { useRef, useEffect } from "react"
 import { counterItems } from "../constants/index.js"
 import gsap from "gsap"
+import useReducedMotion from "../hooks/useReducedMotion.js"
 
 /**
  * Individual animated number item.
@@ -15,10 +16,16 @@ import gsap from "gsap"
  */
 const CounterItem = ({ item }) => {
     const numberRef = useRef(null)
+    // With reduced motion the final number is simply shown, without counting up
+    const reducedMotion = useReducedMotion()
 
     useEffect(() => {
         const el = numberRef.current
         if (!el) return
+        if (reducedMotion) {
+            el.textContent = item.value + (item.suffix || "")
+            return
+        }
 
         const obj = { val: 0 }
         let animation
@@ -45,12 +52,12 @@ const CounterItem = ({ item }) => {
             observer.disconnect()
             animation?.kill()
         }
-    }, [item.value, item.suffix])
+    }, [item.value, item.suffix, reducedMotion])
 
     return (
         <div className="bg-zinc-900 rounded-lg p-9 flex flex-col">
             <div ref={numberRef} className="counter-number text-4xl font-bold mb-1 text-white">
-                0{item.suffix}
+                {reducedMotion ? item.value : 0}{item.suffix}
             </div>
             <div className="text-white-50 text-lg">
                 {item.label}

@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react"
 import Button from "../components/Button.jsx"
-import { words } from "../constants/index.js"
+import { cvPath, words } from "../constants/index.js"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import AnimatedCounter from "../components/AnimatedCounter.jsx"
@@ -57,7 +57,10 @@ const Hero = () => {
                     opacity: 0,
                     duration: 0.55,
                     ease: "back.out(1.7)",
-                }, "-=0.35");
+                }, "-=0.35")
+
+                // 5. CV link fades in alongside the CTA
+                .from(".hero-cv", { opacity: 0, duration: 0.55 }, "<");
 
             // Subtle continuous float on the 3D canvas figure
             gsap.to(".hero-3d-layout", {
@@ -112,13 +115,24 @@ const Hero = () => {
                             I'm Isaac, a Full Stack Developer with a passion for <br />building innovative and user-friendly web applications
                         </p>
 
-                        <Button
-                            className="md:w-78 md:h-14 w-57 h-10"
-                            id="button"
-                            text="See My Work"
-                            to="/work"
-                            scrollTarget="work"
-                        />
+                        {/* Under md the CTA's face is ~15px taller than its h-10 box, hence the bigger row gap */}
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-8 md:gap-y-4">
+                            <Button
+                                className="md:w-78 md:h-14 w-57 h-10"
+                                id="button"
+                                text="See My Work"
+                                to="/work"
+                                scrollTarget="work"
+                            />
+                            <a
+                                href={cvPath}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-cv relative z-20 flex items-center rounded-lg border border-white/25 px-5 md:h-14 h-10 text-white-50 md:text-base text-sm transition-colors duration-300 hover:border-white/60 hover:text-white"
+                            >
+                                Download CV
+                            </a>
+                        </div>
                     </div>
                 </header>
 

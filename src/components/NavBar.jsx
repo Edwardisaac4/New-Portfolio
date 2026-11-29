@@ -1,4 +1,4 @@
-import { navLinks, menuLinks } from "../constants";
+import { navLinks, menuLinks, cvPath } from "../constants";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -75,6 +75,13 @@ const NavBar = () => {
                                     </li>
                                 );
                             })}
+                            {/* A plain link: the PDF isn't a route */}
+                            <li className="group">
+                                <a href={cvPath} target="_blank" rel="noopener noreferrer">
+                                    <span>CV</span>
+                                    <span className="underline" />
+                                </a>
+                            </li>
                         </ul>
                     </nav>
 
@@ -120,6 +127,11 @@ const NavBar = () => {
                                     </li>
                                 );
                             })}
+                            <li>
+                                <a href={cvPath} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                                    Download CV (PDF)
+                                </a>
+                            </li>
                         </ul>
                     </nav>
                 </div>
