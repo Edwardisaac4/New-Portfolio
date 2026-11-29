@@ -193,7 +193,7 @@ const expCards = [
     imgPath: "/images/logos/ean-aviation.webp",
     logoPath: "/images/logos/ean-aviation.webp",
     company: "EAN Aviation",
-    title: "Frontend Developer",
+    title: "Full Stack Developer",
     date: "Present",
     responsibilities: [
       "Building and maintaining modern, responsive web applications.",
@@ -437,7 +437,7 @@ const contactDetails = [
   {
     icon: "linkedin",
     label: "LinkedIn",
-    value: "Edward Isaac",
+    value: "Isaac Edward",
     href: "https://www.linkedin.com/in/edward-isaac-5b7544310/",
     hint: "Let's connect professionally",
   },

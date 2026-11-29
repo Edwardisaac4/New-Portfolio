@@ -109,7 +109,7 @@ const Hero = () => {
                         </div>
 
                         <p className="hero-subtitle pointer-events-none text-white-50 relative z-9 md:text-xl desktop:text-[length:clamp(16px,1.6vw,20px)] text-lg">
-                            I'm Isaac, A Front End Developer with a passion for <br />building innovative and user-friendly web applications
+                            I'm Isaac, a Full Stack Developer with a passion for <br />building innovative and user-friendly web applications
                         </p>
 
                         <Button

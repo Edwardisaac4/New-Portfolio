@@ -105,7 +105,7 @@ const About = () => {
               Digital <span className="text-blue-400">Craft</span>.
             </h3>
             <p className="text-white-500 text-base md:text-lg leading-relaxed max-w-xl mx-auto">
-              Hi, I'm Isaac Edward, a Full Stack Engineer. I specialize in bridging the gap between exceptional design and flawless technical execution. By combining clean architecture with high-end animations, I craft intuitive interfaces that don't just work—they wow.
+              Hi, I'm Isaac Edward, a Full Stack Developer. I specialize in bridging the gap between exceptional design and flawless technical execution. By combining clean architecture with high-end animations, I craft intuitive interfaces that don't just work—they wow.
             </p>
           </div>
 
