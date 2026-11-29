@@ -2,8 +2,15 @@ import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import Footer from "../sections/Footer";
 import { cvPath, expCards } from "../constants";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const ExperiencePage = () => {
+    usePageMeta({
+        title: "Experience | Isaac Edward",
+        description: "Isaac Edward's work history: Full Stack Developer at EAN Aviation, building ean.aero and nbac.com.ng, and Junior Web Developer at Greenware Tech. CV available to download.",
+        path: "/experience",
+    });
+
     return (
         <div className="bg-black text-white min-h-screen flex flex-col overflow-hidden">
             <NavBar />

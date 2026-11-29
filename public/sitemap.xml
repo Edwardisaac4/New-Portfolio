@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every route in src/App.jsx. Update this list when a page is added or removed. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://new-portfolio-opal-five.vercel.app/</loc></url>
+  <url><loc>https://new-portfolio-opal-five.vercel.app/work</loc></url>
+  <url><loc>https://new-portfolio-opal-five.vercel.app/experience</loc></url>
+  <url><loc>https://new-portfolio-opal-five.vercel.app/skills</loc></url>
+  <url><loc>https://new-portfolio-opal-five.vercel.app/contact</loc></url>
+</urlset>

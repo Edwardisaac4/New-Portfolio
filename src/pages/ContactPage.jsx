@@ -5,6 +5,7 @@ import Footer from "../sections/Footer";
 import ContactForm from "../components/ContactForm";
 import { contactDetails, contactSteps, contactPageSocials } from "../constants";
 import { lagosTime } from "../utils/lagosTime";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 /** Inline icon set keyed by the `icon` field on each contact detail. */
 const ICONS = {
@@ -29,6 +30,12 @@ const ICONS = {
 };
 
 const ContactPage = () => {
+  usePageMeta({
+      title: "Contact | Isaac Edward",
+      description: "Get in touch with Isaac Edward about a project, a role or a collaboration, by email, WhatsApp, LinkedIn or the contact form.",
+      path: "/contact",
+  });
+
   // Lagos clock so visitors can gauge whether they're catching me awake
   // (it used to show the visitor's own time zone)
   const [time, setTime] = useState(() => lagosTime.format(new Date()));

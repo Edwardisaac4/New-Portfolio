@@ -3,20 +3,54 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Each page sets its own title, description and canonical link once it loads
+         (src/hooks/usePageMeta.js); these are the home page's. -->
+    <title>Isaac Edward | Full Stack Developer</title>
     <meta name="description" content="Isaac Edward — Full Stack Developer specializing in React, Next.js, TypeScript and Supabase, with GSAP animations and 3D web experiences. View my portfolio of interactive, high-performance web applications." />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:title" content="Isaac Edward | Full Stack Developer" />
-    <meta property="og:description" content="Building fluid, intuitive, and visually stunning digital experiences with React, GSAP, and Three.js." />
+
+    <!-- Link previews (LinkedIn, WhatsApp, X, Slack...). Their crawlers don't run
+         JavaScript, so every shared page shows these. The image is a 1200x630
+         screenshot of the hero. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Isaac Edward" />
+    <meta property="og:url" content="https://new-portfolio-opal-five.vercel.app/" />
+    <meta property="og:title" content="Isaac Edward | Full Stack Developer" />
+    <meta property="og:description" content="Building fluid, intuitive, and visually stunning digital experiences with React, Next.js, GSAP, and Three.js." />
+    <meta property="og:image" content="https://new-portfolio-opal-five.vercel.app/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Isaac Edward's portfolio: Shaping ideas into real projects that deliver results, beside a 3D model of a desk setup" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://new-portfolio-opal-five.vercel.app/images/og-image.jpg" />
 
     <!-- The hero background is the LCP element, but React only renders it after the JS
          runs. Preloading it lets the browser fetch it in parallel with the bundle. -->
     <link rel="preload" as="image" href="/images/bg.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- 64px copy of design/site-identity-logo.png (the 8 MB original, kept out of public/) -->
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <title>Isaac Edward | Full Stack Developer</title>
+    <!-- The gold mark from design/site-identity-logo.png (the 8 MB original, kept out
+         of public/), cropped square on its navy card -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Tells search engines who the site is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Isaac Edward",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://new-portfolio-opal-five.vercel.app/",
+        "image": "https://new-portfolio-opal-five.vercel.app/images/eddie-portrait.webp",
+        "worksFor": { "@type": "Organization", "name": "EAN Aviation", "url": "https://ean.aero" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" },
+        "sameAs": [
+          "https://github.com/Edwardisaac4",
+          "https://www.linkedin.com/in/edward-isaac-5b7544310/",
+          "https://x.com/isaacdrumz4"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

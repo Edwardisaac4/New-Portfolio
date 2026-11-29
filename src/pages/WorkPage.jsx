@@ -4,8 +4,15 @@ import NavBar from "../components/NavBar";
 import Footer from "../sections/Footer";
 import { projects, projectFilters } from "../constants";
 import LazyVideo from "../components/LazyVideo.jsx";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const WorkPage = () => {
+    usePageMeta({
+        title: "Work | Isaac Edward",
+        description: "Projects by Isaac Edward: live sites for EAN Aviation, the Nigerian Business Aviation Conference and EAN Jets, plus React, Three.js and AI side projects.",
+        path: "/work",
+    });
+
     const [selectedFilter, setSelectedFilter] = useState("All");
 
     const filteredProjects = selectedFilter === "All"

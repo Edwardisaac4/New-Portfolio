@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Hero from './sections/Hero.jsx'
 import NavBar from './components/NavBar.jsx'
+import usePageMeta from './hooks/usePageMeta.js'
 
 // Below-the-fold home sections, top to bottom. Each one is its own chunk.
 const SECTION_LOADERS = [
@@ -71,13 +72,22 @@ const BelowTheFoldSections = () => {
   )
 }
 
-const HomePage = () => (
-  <div className="bg-black overflow-hidden">
-    <NavBar />
-    <Hero />
-    <BelowTheFoldSections />
-  </div>
-);
+const HomePage = () => {
+  // Same as index.html, restored when coming back from another page
+  usePageMeta({
+    title: 'Isaac Edward | Full Stack Developer',
+    description: 'Isaac Edward — Full Stack Developer specializing in React, Next.js, TypeScript and Supabase, with GSAP animations and 3D web experiences. View my portfolio of interactive, high-performance web applications.',
+    path: '/',
+  })
+
+  return (
+    <div className="bg-black overflow-hidden">
+      <NavBar />
+      <Hero />
+      <BelowTheFoldSections />
+    </div>
+  )
+};
 
 const App = () => {
   return (

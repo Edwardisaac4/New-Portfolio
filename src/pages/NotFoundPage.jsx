@@ -1,11 +1,18 @@
 import { Link, useLocation } from "react-router-dom";
 import NavBar from "../components/NavBar";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 /**
  * Shown for any URL that doesn't match a route. vercel.json sends every path
  * to index.html, so without this a mistyped link showed an empty black page.
  */
 const NotFoundPage = () => {
+    usePageMeta({
+        title: "Page not found | Isaac Edward",
+        description: "This page doesn't exist on Isaac Edward's portfolio.",
+        noindex: true,
+    });
+
     const { pathname } = useLocation();
 
     return (

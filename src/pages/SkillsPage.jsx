@@ -3,8 +3,15 @@ import { Link } from "react-router-dom";
 import NavBar from "../components/NavBar";
 import Footer from "../sections/Footer";
 import { techStackIcons, skillCategories } from "../constants";
+import usePageMeta from "../hooks/usePageMeta.js";
 
 const SkillsPage = () => {
+    usePageMeta({
+        title: "Skills | Isaac Edward",
+        description: "The languages, frameworks and tools Isaac Edward works with: React, Next.js, TypeScript, Tailwind CSS, Supabase, GSAP, Three.js, WordPress and more.",
+        path: "/skills",
+    });
+
     const [selectedCategory, setSelectedCategory] = useState("All");
 
     const categoryFilters = ["All", ...skillCategories.map((c) => c.title)];
