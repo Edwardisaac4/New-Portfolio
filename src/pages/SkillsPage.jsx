@@ -55,7 +55,7 @@ const SkillsPage = () => {
                             onClick={() => setSelectedCategory(cat)}
                             className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
                                 selectedCategory === cat
-                                    ? "bg-blue-500 text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]"
+                                    ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(59,130,246,0.4)]"
                                     : "bg-white/5 text-white/60 border border-white/10 hover:bg-white/10 hover:text-white"
                             }`}
                         >
@@ -149,7 +149,7 @@ const SkillsPage = () => {
                     </p>
                     <Link
                         to="/contact"
-                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
+                        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
                     >
                         Get In Touch →
                     </Link>

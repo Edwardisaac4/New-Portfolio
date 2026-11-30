@@ -102,7 +102,7 @@ const ExperiencePage = () => {
                             href={cvPath}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-7 py-3.5 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
+                            className="px-7 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors duration-200 shadow-lg shadow-blue-500/25"
                         >
                             Download CV (PDF) ↓
                         </a>

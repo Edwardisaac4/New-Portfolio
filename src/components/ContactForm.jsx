@@ -219,7 +219,7 @@ const ContactForm = ({
                       onClick={() => setForm((prev) => ({ ...prev, topic }))}
                       className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
                         active
-                          ? "bg-blue-500 text-white shadow-[0_0_20px_rgba(59,130,246,0.35)]"
+                          ? "bg-blue-600 text-white shadow-[0_0_20px_rgba(59,130,246,0.35)]"
                           : "border border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
                       }`}
                     >
@@ -296,7 +296,7 @@ const ContactForm = ({
                 ref={submitRef}
                 type="submit"
                 disabled={loading}
-                className="magnetic-btn flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-500 to-purple-500 px-8 py-4 font-semibold tracking-wide text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(82,174,255,0.4)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                className="magnetic-btn flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-4 font-semibold tracking-wide text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(82,174,255,0.4)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
               >
                 {loading ? (
                   <>

@@ -290,7 +290,7 @@ const ShowCase = () => {
                         </div>
                         <div className="flex flex-wrap gap-3 mt-3">
                             <a href={activeProject.link} target="_blank" rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold transition-colors duration-200">
+                                className="flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-colors duration-200">
                                 {activeProject.link.includes('github.com') ? 'View on GitHub →' : 'Visit Live Site →'}
                             </a>
                             <button type="button" onClick={closeProject}
@@ -441,7 +441,7 @@ const ShowCase = () => {
                     <div className="mt-16 text-center relative z-20">
                         <Link
                             to="/work"
-                            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold text-sm sm:text-base tracking-wide transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.6)] hover:scale-105"
+                            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base tracking-wide transition-all duration-300 shadow-[0_0_30px_rgba(59,130,246,0.35)] hover:shadow-[0_0_40px_rgba(59,130,246,0.6)] hover:scale-105"
                         >
                             View All Projects & Work ({projects.length}) →
                         </Link>
