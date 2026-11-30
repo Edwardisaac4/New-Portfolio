@@ -42,7 +42,7 @@ src/
   constants/index.js  the site's content: projects, jobs, skills, links
 public/               images, videos, the 3D model, the CV, robots.txt, sitemap.xml
 scripts/              video compression and poster generation (ffmpeg)
-design/               source artwork that isn't deployed
+design/               sources that aren't deployed: the logo artwork and the CV (cv.html)
 ```
 
 ## Updating content
@@ -50,7 +50,7 @@ design/               source artwork that isn't deployed
 Most of the text lives in `src/constants/index.js`.
 
 - **Add a project:** add an entry to `projects`, with `tags` for the Work page filters. For a video, give it a `poster` path and run `npm run make:posters`.
-- **Update the CV:** replace `public/Isaac-Edward-CV.pdf`.
+- **Update the CV:** edit `design/cv.html`, open it in Chrome or Edge, Print → Save as PDF (default margins, headers and footers off) and save over `public/Isaac-Edward-CV.pdf`.
 - **Add a page:** add its route in `src/App.jsx`, call `usePageMeta` in the page, and list it in `public/sitemap.xml`.
 
 ## Performance
