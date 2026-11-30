@@ -15,10 +15,9 @@ import { projects } from '../src/constants/index.js';
 
 const DEFAULT_FRAME_AT = 1;
 
-// Seconds into the video, for videos whose first second isn't representative
-const FRAME_AT = {
-  '/project videos/Portfolio-opt.mp4': 3.5, // fades in from black, then scrolls
-};
+// Seconds into the video, for videos whose first second isn't representative,
+// e.g. { '/project videos/Example-opt.mp4': 3.5 } for one that fades in from black
+const FRAME_AT = {};
 
 // Cards on the Work page are about 600px wide, so this stays sharp at 1.5x
 const MAX_WIDTH = 960;

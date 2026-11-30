@@ -9,7 +9,7 @@ import usePageMeta from "../hooks/usePageMeta.js";
 const WorkPage = () => {
     usePageMeta({
         title: "Work | Isaac Edward",
-        description: "Projects by Isaac Edward: live sites for EAN Aviation, the Nigerian Business Aviation Conference and EAN Jets, plus React, Three.js and AI side projects.",
+        description: "Projects by Isaac Edward: live sites for EAN Aviation, the Nigerian Business Aviation Conference and EAN Jets, plus React, JavaScript and AI side projects.",
         path: "/work",
     });
 
@@ -43,7 +43,7 @@ const WorkPage = () => {
                         Featured Work
                     </h1>
                     <p className="text-base sm:text-lg text-white-500 leading-relaxed">
-                        Explore my full suite of web applications, 3D interactive interfaces, AI tools, and high-performance landing pages built with modern frontend architecture.
+                        Explore my full suite of web applications, AI tools, and high-performance landing pages built with modern frontend architecture.
                     </p>
                 </div>
 

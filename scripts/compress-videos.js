@@ -18,10 +18,8 @@ import path from 'path';
 const videos = [
   { in: 'public/project videos/EAN.mp4', out: 'public/project videos/EAN-opt.mp4' },
   { in: 'public/project videos/Luxe.mp4', out: 'public/project videos/Luxe-opt.mp4' },
-  { in: 'public/project videos/Portfolio.mp4', out: 'public/project videos/Portfolio-opt.mp4' },
   { in: 'public/project videos/SyntaxHire.mp4', out: 'public/project videos/SyntaxHire-opt.mp4' },
   { in: 'public/project videos/new gaming.mp4', out: 'public/project videos/new-gaming-opt.mp4' },
-  { in: 'public/project videos/zentry clone.mp4', out: 'public/project videos/zentry-clone-opt.mp4' },
   { in: 'public/images/project3.mp4', out: 'public/images/project3-opt.mp4' },
 ];
 

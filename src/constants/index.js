@@ -337,30 +337,12 @@ const projects = [
   },
   {
     id: 7,
-    title: 'New Portfolio',
-    desc: 'A premium, highly interactive developer portfolio utilizing Three.js 3D elements, GSAP scroll-triggered animations, and a modern glassmorphism aesthetic to deliver a stunning visual experience.',
-    tech: ['React', 'Vite', 'Three.js', 'React Three Fiber', 'GSAP', 'Tailwind CSS'],
-    media: { type: 'video', src: '/project videos/Portfolio-opt.mp4', poster: '/images/posters/new-portfolio.webp' },
-    tags: ['React', 'Three.js'],
-    link: 'https://github.com/Edwardisaac4/New-Portfolio'
-  },
-  {
-    id: 8,
     title: 'New Gaming',
     desc: 'A visually stunning gaming landing page clone of Zentry featuring complex immersive scroll animations, dynamic video components, custom hover effects, and a highly interactive design.',
     tech: ['React', 'Vite', 'GSAP', 'Tailwind CSS', 'Framer Motion'],
     media: { type: 'video', src: '/project videos/new-gaming-opt.mp4', poster: '/images/posters/new-gaming.webp' },
     tags: ['React'],
     link: 'https://github.com/Edwardisaac4/new-gaming'
-  },
-  {
-    id: 9,
-    title: 'Zentry Clone',
-    desc: 'A High End Landing Page with Smooth Animations and Responsive Design.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    media: { type: 'video', src: '/project videos/zentry-clone-opt.mp4', poster: '/images/posters/zentry-clone.webp' },
-    tags: ['Vanilla JS'],
-    link: 'https://github.com/Edwardisaac4/Zentry-Clone'
   }
 ];
 
@@ -368,7 +350,7 @@ const projects = [
  * Filter buttons on the Work page, in display order. "All" shows every project;
  * the rest match against each project's `tags`.
  */
-const projectFilters = ["All", "React", "Three.js", "Vanilla JS", "AI"];
+const projectFilters = ["All", "React", "Vanilla JS", "AI"];
 
 /**
  * Categorized skills displayed on the dedicated Skills page.
