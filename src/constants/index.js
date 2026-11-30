@@ -194,7 +194,6 @@ const techStackIcons = [
  */
 const expCards = [
   {
-    review: "Edward consistently delivers high-quality features and brings a proactive approach to frontend development.",
     imgPath: "/images/logos/ean-aviation.webp",
     logoPath: "/images/logos/ean-aviation.webp",
     company: "EAN Aviation",
@@ -207,7 +206,6 @@ const expCards = [
     ],
   },
   {
-    review: "During his 7 months at Greenware Tech, Edward was an eager learner and a valuable addition to the development team.",
     imgPath: "/images/logos/greenware.webp",
     logoPath: "/images/logos/greenware.webp",
     company: "Greenware Tech",

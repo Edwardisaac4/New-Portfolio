@@ -1,12 +1,7 @@
 /* Mona Sans is self-hosted (bundled and cache-busted by Vite) instead of loaded from
    Google Fonts, which needed a render-blocking CSS request to a third-party origin. */
 @import "@fontsource-variable/mona-sans/wght.css";
-@import "@fontsource-variable/mona-sans/wght-italic.css";
 @import "tailwindcss";
-
-:root {
-  --gradient: radial-gradient(circle, #e5e5e5 0%, #fff 100%);
-}
 
 /* Visitors who ask their device for less motion get a still page: CSS animations
    jump to their end, transitions are instant and scrolling jumps instead of
@@ -591,54 +586,6 @@ section {
   }
 }
 /* marquee end */
-
-.card {
-  --start: 0;
-  position: relative;
-  z-index: 40;
-  overflow: hidden;
-  transition: border-color 1s ease-in-out;
-}
-
-.card::before {
-  position: absolute;
-  content: "";
-  width: 100%;
-  height: 100%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 12px;
-  border: 2px solid transparent;
-  background: var(--gradient);
-  background-attachment: fixed;
-  mask: linear-gradient(#0000, #0000),
-    conic-gradient(
-      from calc((var(--start) - 15) * 1deg),
-      #ffffff1f 0deg,
-      white,
-      #ffffff00 100deg
-    );
-  mask-composite: intersect;
-  mask-clip: padding-box, border-box;
-  opacity: 0;
-  transition: 0.5s ease;
-}
-
-.glow {
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  filter: blur(10px) saturate(200);
-}
-
-.card:hover::before {
-  opacity: 1;
-}
 
 /* Tech Stack Section */
 @keyframes techFloat {

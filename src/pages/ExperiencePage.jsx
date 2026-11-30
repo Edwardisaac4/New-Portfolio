@@ -69,10 +69,6 @@ const ExperiencePage = () => {
                                         </span>
                                     </div>
                                 </div>
-
-                                <blockquote className="text-xs text-white/50 italic border-l-2 border-blue-500/40 pl-3 my-3 leading-relaxed">
-                                    "{card.review}"
-                                </blockquote>
                             </div>
 
                             {/* Responsibilities List */}

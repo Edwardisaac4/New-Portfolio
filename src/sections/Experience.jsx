@@ -4,7 +4,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TitleHeader from "../components/TitleHeader";
 import { expCards } from "../constants";
-import Glowcard from "../components/Glowcard";
 import { MOTION_OK } from "../hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -69,40 +68,30 @@ const Experience = () => {
           {expCards.slice(0, 1).map((card) => (
             <div
               key={card.title}
-              className="exp-card-wrapper flex flex-col xl:flex-row gap-8 will-change-transform"
+              className="exp-card-wrapper w-full max-w-5xl mx-auto will-change-transform"
             >
-              {/* LEFT — Company logo & title */}
-              <div className="xl:w-2/6">
-                <Glowcard card={card}>
-                  <div className="flex items-center gap-4 mt-5">
-                    <div className="w-14 h-14 bg-black-200/80 backdrop-blur-sm rounded-full flex items-center justify-center p-2 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)] drop-shadow-xl group-hover:scale-110 transition-transform duration-500">
-                      <img src={card.logoPath} alt={card.company} className="w-full h-full object-contain" loading="lazy" />
-                    </div>
-                    <div>
-                      <p className="text-white font-semibold text-lg">{card.title}</p>
-                      <p className="text-white-500 text-sm">{card.company}</p>
-                    </div>
+              <div className="relative group bg-gradient-to-br from-black-200/60 to-black-300/10 backdrop-blur-2xl rounded-3xl p-8 md:p-10 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(59,130,246,0.15)] overflow-hidden border border-white/5">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-blue-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                {/* Company logo, role, company and dates */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-5 mb-8 relative z-10">
+                  <div className="w-14 h-14 md:w-16 md:h-16 shrink-0 bg-black-200/80 rounded-full flex items-center justify-center p-2 shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]">
+                    <img src={card.logoPath} alt="" width={64} height={64} className="w-full h-full object-contain" loading="lazy" />
                   </div>
-                </Glowcard>
-              </div>
-
-              {/* RIGHT — Details panel */}
-              <div className="xl:w-4/6 flex flex-col justify-center">
-                <div className="relative group bg-gradient-to-br from-black-200/60 to-black-300/10 backdrop-blur-2xl rounded-3xl p-8 md:p-10 shadow-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_40px_rgba(59,130,246,0.15)] overflow-hidden border border-white/5">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/0 via-blue-500/5 to-purple-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 relative z-10">{card.title}</h3>
-                  <p className="text-blue-400 text-lg font-medium mb-8 relative z-10">{card.company} · {card.date}</p>
-                  <ul className="space-y-5 relative z-10">
-                    {card.responsibilities.slice(0, 4).map((task, idx) => (
-                      <li key={idx} className="flex gap-4 items-start group/item">
-                        <div className="w-2 h-2 rounded-full bg-blue-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(59,130,246,0.8)] group-hover/item:scale-150 transition-transform duration-300" />
-                        <p className="text-white-500 leading-relaxed text-base md:text-lg group-hover/item:text-white-50 transition-colors duration-300">
-                          {task}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">{card.title}</h3>
+                    <p className="text-blue-400 text-lg font-medium">{card.company} · {card.date}</p>
+                  </div>
                 </div>
+                <ul className="space-y-5 relative z-10">
+                  {card.responsibilities.slice(0, 4).map((task, idx) => (
+                    <li key={idx} className="flex gap-4 items-start group/item">
+                      <div className="w-2 h-2 rounded-full bg-blue-500 mt-2.5 shrink-0 shadow-[0_0_8px_rgba(59,130,246,0.8)] group-hover/item:scale-150 transition-transform duration-300" />
+                      <p className="text-white-500 leading-relaxed text-base md:text-lg group-hover/item:text-white-50 transition-colors duration-300">
+                        {task}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}
