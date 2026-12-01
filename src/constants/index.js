@@ -338,7 +338,7 @@ const projects = [
   {
     id: 7,
     title: 'New Gaming',
-    desc: 'A visually stunning gaming landing page clone of Zentry featuring complex immersive scroll animations, dynamic video components, custom hover effects, and a highly interactive design.',
+    desc: 'A demo gaming landing page themed on Illuvium, with a full-screen video hero, character stats and cards, a rewards dashboard, scroll animations and custom hover effects.',
     tech: ['React', 'Vite', 'GSAP', 'Tailwind CSS', 'Framer Motion'],
     media: { type: 'video', src: '/project videos/new-gaming-opt.mp4', poster: '/images/posters/new-gaming.webp' },
     tags: ['React'],
