@@ -58,7 +58,7 @@ const Field = ({ id, label, value, error, textarea = false, onBlur, ...props }) 
             : textarea
               ? "top-7 translate-y-0 text-sm"
               : "top-1/2 -translate-y-1/2 text-sm"
-        } ${error ? "text-red-400" : focused ? "text-blue-400" : "text-white/45"}`}
+        } ${error ? "text-red-400" : focused ? "text-blue-400" : "text-white/55"}`}
       >
         {label}
       </label>
@@ -209,7 +209,7 @@ const ContactForm = ({
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             {/* Topic chips */}
             <fieldset>
-              <legend className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+              <legend className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
                 What's this about?
               </legend>
               <div className="flex flex-wrap gap-2">
@@ -272,7 +272,7 @@ const ContactForm = ({
               />
               <p
                 className={`mt-1.5 pr-1 text-right font-mono text-[10px] ${
-                  charsLeft < 100 ? "text-blue-400" : "text-white/30"
+                  charsLeft < 100 ? "text-blue-400" : "text-white/55"
                 }`}
               >
                 {charsLeft} characters left
@@ -292,7 +292,7 @@ const ContactForm = ({
             />
 
             <div className="mt-2 flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
-              <p className="text-center text-xs text-white/40 sm:text-left">
+              <p className="text-center text-xs text-white/55 sm:text-left">
                 Typically replies within 24 hours.
               </p>
 
@@ -401,7 +401,7 @@ const ContactForm = ({
 
             <p id={`${dialogId}-message`} className="mb-8 text-base leading-relaxed text-white/60">{modal.message}</p>
 
-            <p className="text-sm tracking-wide text-white/30">Click anywhere to dismiss</p>
+            <p className="text-sm tracking-wide text-white/55">Click anywhere to dismiss</p>
           </div>
         </div>,
         document.body

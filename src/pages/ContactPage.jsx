@@ -115,18 +115,18 @@ const ContactPage = () => {
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+                  <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
                     {detail.label}
                   </span>
                   <span className="block truncate font-semibold text-white transition-colors duration-300 group-hover:text-blue-400">
                     {detail.value}
                   </span>
-                  <span className="mt-1.5 block text-xs leading-relaxed text-white/45">
+                  <span className="mt-1.5 block text-xs leading-relaxed text-white/60">
                     {detail.hint}
                   </span>
                 </span>
 
-                <span className="mt-1 shrink-0 text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-400">
+                <span aria-hidden="true" className="mt-1 shrink-0 text-white/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-blue-400">
                   →
                 </span>
               </a>
@@ -134,7 +134,7 @@ const ContactPage = () => {
 
             {/* Socials */}
             <div className="rounded-3xl border border-white/10 bg-white/[0.02] p-6 backdrop-blur-xl">
-              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">
+              <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/55">
                 Elsewhere on the internet
               </p>
               <div className="flex flex-wrap gap-3">
@@ -179,7 +179,7 @@ const ContactPage = () => {
                 key={item.step}
                 className="group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-black-200/60 to-black-100/20 p-7 backdrop-blur-xl transition-all duration-500 hover:border-white/25"
               >
-                <span className="mb-4 block font-mono text-4xl font-bold text-white/10 transition-colors duration-500 group-hover:text-blue-500/30">
+                <span aria-hidden="true" className="mb-4 block font-mono text-4xl font-bold text-white/10 transition-colors duration-500 group-hover:text-blue-500/30">
                   {item.step}
                 </span>
                 <h3 className="mb-2.5 text-lg font-bold text-white">{item.title}</h3>
