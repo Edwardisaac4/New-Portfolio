@@ -101,9 +101,9 @@ const WorkPage = () => {
                             {/* Info */}
                             <div className="p-7 flex flex-col flex-1 justify-between gap-5">
                                 <div>
-                                    <h3 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors mb-3">
+                                    <h2 className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors mb-3">
                                         {project.title}
-                                    </h3>
+                                    </h2>
                                     <p className="text-sm text-white-500 leading-relaxed line-clamp-3">
                                         {project.desc}
                                     </p>
@@ -139,9 +139,9 @@ const WorkPage = () => {
 
                 {/* Bottom CTA */}
                 <div className="mt-24 p-10 rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-900/20 via-purple-900/10 to-black text-center relative overflow-hidden">
-                    <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
                         Have a Custom Project in Mind?
-                    </h3>
+                    </h2>
                     <p className="text-white-500 max-w-xl mx-auto text-sm sm:text-base mb-8">
                         Let's collaborate to build an exceptional web application tailored to your needs.
                     </p>

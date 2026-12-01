@@ -80,13 +80,17 @@ const Field = ({ id, label, value, error, textarea = false, onBlur, ...props }) 
  * @param {object} props
  * @param {React.RefObject} props.cardRef  Attached to the card wrapper so callers can animate it.
  * @param {string} props.heading           Card heading.
+ * @param {string} props.headingLevel      Heading element: "h3" (default) under a section's h2,
+ *                                         "h2" when the form sits straight under a page's h1.
  * @param {string} props.subtitle          Supporting copy under the heading.
  */
 const ContactForm = ({
   cardRef,
   heading = "Drop A Message",
+  headingLevel = "h3",
   subtitle = "Whether you have a question, a project in mind, or just want to say hi, my inbox is always open.",
 }) => {
+  const Heading = headingLevel; // JSX renders a tag held in a variable only if it is capitalised
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -199,7 +203,7 @@ const ContactForm = ({
         <div className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 rounded-full bg-blue-500/10 blur-[80px]" />
 
         <div className="relative z-10">
-          <h3 className="mb-3 text-2xl font-bold text-white md:text-3xl">{heading}</h3>
+          <Heading className="mb-3 text-2xl font-bold text-white md:text-3xl">{heading}</Heading>
           <p className="mb-8 text-sm leading-relaxed text-white/60 md:text-base">{subtitle}</p>
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">

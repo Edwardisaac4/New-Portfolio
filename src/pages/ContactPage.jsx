@@ -163,6 +163,7 @@ const ContactPage = () => {
           {/* Right: the form */}
           <ContactForm
             heading="Send Me A Message"
+            headingLevel="h2"
             subtitle="Fill in the form and it lands straight in my inbox. The more context you give, the more useful my reply will be."
           />
         </div>
